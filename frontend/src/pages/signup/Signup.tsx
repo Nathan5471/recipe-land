@@ -1,5 +1,7 @@
 import "./Signup.css";
 import { useState } from "react";
+import { Navigate } from "react-router-dom";
+import { signup } from "../../utils/AuthAPIHandler";
 
 function Signup() {
   const [username, setUsername] = useState("");
@@ -9,6 +11,13 @@ function Signup() {
 
   const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
+
+    try {
+      await signup(username, password);
+      return <Navigate to="/login" replace />;
+    } catch (error: any) {
+      setError(error.message || "An error occurred during signup");
+    }
   };
 
   return (
@@ -38,7 +47,11 @@ function Signup() {
             {showPassword ? "Hide" : "Show"}
           </button>
         </div>
+        {error && <p className="error">{error}</p>}
         <button type="submit">Sign Up</button>
+        <p className="login-link">
+          Already have an account? <a href="/login">Log in</a>
+        </p>
       </form>
     </div>
   );
