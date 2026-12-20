@@ -1,4 +1,10 @@
 import express from "express";
+import {
+  signup,
+  login,
+  updateUsername,
+  updatePassword,
+} from "../controllers/authController";
 
 const router = express.Router();
 
@@ -15,6 +21,8 @@ router.post("/signup", async (req, res) => {
       .status(400)
       .json({ message: "Username and password are required" });
   }
+
+  await signup(req, res);
 });
 
 router.post("/login", async (req, res) => {
@@ -30,6 +38,8 @@ router.post("/login", async (req, res) => {
       .status(400)
       .json({ message: "Username and password are required" });
   }
+
+  await login(req, res);
 });
 
 router.post("/update/username", async (req, res) => {
@@ -38,6 +48,8 @@ router.post("/update/username", async (req, res) => {
   if (!username || typeof username !== "string") {
     return res.status(400).json({ message: "Username is required" });
   }
+
+  await updateUsername(req, res);
 });
 
 router.post("/update/password", async (req, res) => {
@@ -46,6 +58,8 @@ router.post("/update/password", async (req, res) => {
   if (!password || typeof password !== "string") {
     return res.status(400).json({ message: "Password is required" });
   }
+
+  await updatePassword(req, res);
 });
 
 router.post("/logout", (req, res) => {
