@@ -5,6 +5,7 @@ import {
   updateUsername,
   updatePassword,
 } from "../controllers/authController";
+import authenticate from "../middleware/authenticate";
 
 const router = express.Router();
 
@@ -42,7 +43,7 @@ router.post("/login", async (req, res) => {
   await login(req, res);
 });
 
-router.post("/update/username", async (req, res) => {
+router.post("/update/username", authenticate, async (req, res) => {
   const { username } = req.body;
 
   if (!username || typeof username !== "string") {
@@ -52,7 +53,7 @@ router.post("/update/username", async (req, res) => {
   await updateUsername(req, res);
 });
 
-router.post("/update/password", async (req, res) => {
+router.post("/update/password", authenticate, async (req, res) => {
   const { password } = req.body;
 
   if (!password || typeof password !== "string") {

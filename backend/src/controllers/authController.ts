@@ -14,7 +14,8 @@ export const signup = async (req: any, res: any) => {
     const existingUser = await db
       .select()
       .from(usersTable)
-      .where(eq(usersTable.username, username));
+      .where(eq(usersTable.username, username))
+      .execute();
     if (existingUser.length > 0) {
       return res.status(400).json({ message: "Username already exists" });
     }
@@ -41,7 +42,8 @@ export const login = async (req: any, res: any) => {
     const user = await db
       .select()
       .from(usersTable)
-      .where(eq(usersTable.username, username));
+      .where(eq(usersTable.username, username))
+      .execute();
     if (user.length === 0) {
       return res
         .status(400)
@@ -70,22 +72,45 @@ export const login = async (req: any, res: any) => {
 };
 
 export const updateUsername = async (req: any, res: any) => {
+  const user = req.user as { id: number; username: string; password: string };
   const { username } = req.body as {
     username: string;
   };
 
   try {
+    const existingUser = await db
+      .select()
+      .from(usersTable)
+      .where(eq(usersTable.username, username))
+      .execute();
+    if (existingUser.length > 0) {
+      return res.status(400).json({ message: "Username already exists" });
+    }
+    await db
+      .update(usersTable)
+      .set({ username, updatedAt: new Date() })
+      .where(eq(usersTable.id, user.id))
+      .execute();
+    return res.status(200).json({ message: "Username updated successfully" });
   } catch (error) {
     console.log("Error during signup:", error);
   }
 };
 
 export const updatePassword = async (req: any, res: any) => {
+  const user = req.user as { id: number; username: string; password: string };
   const { password } = req.body as {
     password: string;
   };
 
   try {
+    const hashedPassword = await bcrypt.hash(password, 10);
+    await db
+      .update(usersTable)
+      .set({ password: hashedPassword, updatedAt: new Date() })
+      .where(eq(usersTable.id, user.id))
+      .execute();
+    return res.status(200).json({ message: "Password updated successfully" });
   } catch (error) {
     console.log("Error during signup:", error);
   }
