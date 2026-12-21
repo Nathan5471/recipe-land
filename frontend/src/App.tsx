@@ -3,6 +3,7 @@ import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import { useAuth } from "./contexts/AuthContext";
 import Signup from "./pages/signup/Signup";
 import Login from "./pages/login/Login";
+import Recipe from "./pages/recipe/Recipe";
 import ProtectedRoute from "./utils/ProtectedRoute";
 import Create from "./pages/create/Create";
 
@@ -20,6 +21,7 @@ function App() {
       <Routes>
         <Route path="/signup" element={<Signup />} />
         <Route path="/login" element={<Login />} />
+        <Route path="/recipe/:id" element={<Recipe />} />
         <Route element={<ProtectedRoute />}>
           <Route path="/create" element={<Create />} />
         </Route>
