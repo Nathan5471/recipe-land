@@ -1,4 +1,10 @@
 import express from "express";
+import {
+  createRecipe,
+  updateRecipe,
+  getRecipe,
+  deleteRecipe,
+} from "../controllers/recipeController";
 import authenticate from "../middleware/authenticate";
 
 const router = express.Router();
@@ -12,7 +18,8 @@ router.post("/create", authenticate, async (req, res) => {
     !description ||
     typeof description !== "string" ||
     !instructions ||
-    typeof instructions !== "string"
+    !Array.isArray(instructions) ||
+    instructions.some((instruction) => typeof instruction !== "string")
   ) {
     return res
       .status(400)
@@ -37,6 +44,8 @@ router.post("/create", authenticate, async (req, res) => {
         "Ingredients must be an array of objects with name, amount, and unit",
     });
   }
+
+  await createRecipe(req, res);
 });
 
 router.post("/update/:id", authenticate, async (req, res) => {
@@ -53,7 +62,8 @@ router.post("/update/:id", authenticate, async (req, res) => {
     !description ||
     typeof description !== "string" ||
     !instructions ||
-    typeof instructions !== "string"
+    !Array.isArray(instructions) ||
+    instructions.some((instruction) => typeof instruction !== "string")
   ) {
     return res
       .status(400)
@@ -78,6 +88,8 @@ router.post("/update/:id", authenticate, async (req, res) => {
         "Ingredients must be an array of objects with name, amount, and unit",
     });
   }
+
+  await updateRecipe(req, res);
 });
 
 router.get("/:id", async (req, res) => {
@@ -86,6 +98,8 @@ router.get("/:id", async (req, res) => {
   if (!id || typeof id !== "string") {
     return res.status(400).json({ message: "Recipe ID is required" });
   }
+
+  await getRecipe(req, res);
 });
 
 router.delete("/:id", authenticate, async (req, res) => {
@@ -94,6 +108,8 @@ router.delete("/:id", authenticate, async (req, res) => {
   if (!id || typeof id !== "string") {
     return res.status(400).json({ message: "Recipe ID is required" });
   }
+
+  await deleteRecipe(req, res);
 });
 
 export default router;
