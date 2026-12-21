@@ -7,7 +7,7 @@
   background-color: var(--surface-a0);
 }
 
-form {
+.signupForm {
   display: flex;
   flex-direction: column;
   width: 300px;
@@ -17,19 +17,19 @@ form {
   background-color: var(--surface-a1);
 }
 
-form h1 {
+.signupForm h1 {
   text-align: center;
   margin: 0 0 10px 0;
   font-size: 38px;
 }
 
-form label {
+.signupForm label {
   margin-top: 10px;
   margin-bottom: 5px;
   font-size: 24px;
 }
 
-form input {
+.signupForm input {
   padding: 4px;
   font-size: 18px;
   border: none;
@@ -38,11 +38,11 @@ form input {
   width: 100%;
 }
 
-form input:focus {
+.signupForm input:focus {
   outline: none;
 }
 
-.password-container {
+.passwordContainer {
   width: 100%;
   display: flex;
   flex-direction: row;
@@ -50,7 +50,7 @@ form input:focus {
   margin-bottom: 20px;
 }
 
-form button {
+.signupForm button {
   padding: 8px;
   font-size: 18px;
   border: none;
@@ -60,11 +60,11 @@ form button {
   font-family: inherit;
 }
 
-form button:hover {
+.signupForm button:hover {
   background-color: var(--primary-a1);
 }
 
-.password-container button {
+.passwordContainer button {
   padding: 4px;
   width: 70px;
 }
@@ -75,11 +75,11 @@ form button:hover {
   margin: 0 0 10px 0;
 }
 
-a {
+.loginLink {
   text-decoration: none;
   color: var(--primary-a0);
 }
 
-a:hover {
+.loginLink:hover {
   text-decoration: underline;
 }

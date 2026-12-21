@@ -1,4 +1,4 @@
-import "./Signup.css";
+import styles from "./Signup.module.css";
 import { useState } from "react";
 import { Navigate } from "react-router-dom";
 import { signup } from "../../utils/AuthAPIHandler";
@@ -21,8 +21,8 @@ function Signup() {
   };
 
   return (
-    <div className="container">
-      <form onSubmit={handleSubmit}>
+    <div className={styles.container}>
+      <form onSubmit={handleSubmit} className={styles.signupForm}>
         <h1>Sign Up</h1>
         <label htmlFor="username">Username</label>
         <input
@@ -34,7 +34,7 @@ function Signup() {
           required
         />
         <label htmlFor="password">Password</label>
-        <div className="password-container">
+        <div className={styles.passwordContainer}>
           <input
             type={showPassword ? "text" : "password"}
             id="password"
@@ -47,10 +47,13 @@ function Signup() {
             {showPassword ? "Hide" : "Show"}
           </button>
         </div>
-        {error && <p className="error">{error}</p>}
+        {error && <p className={styles.error}>{error}</p>}
         <button type="submit">Sign Up</button>
-        <p className="login-link">
-          Already have an account? <a href="/login">Log in</a>
+        <p>
+          Already have an account?{" "}
+          <a href="/login" className={styles.loginLink}>
+            Log in
+          </a>
         </p>
       </form>
     </div>

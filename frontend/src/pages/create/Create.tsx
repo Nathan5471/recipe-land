@@ -1,4 +1,4 @@
-import "./Create.css";
+import styles from "./Create.module.css";
 import { useState } from "react";
 import { Navigate } from "react-router-dom";
 import { createRecipe } from "../../utils/RecipeAPIHandler";
@@ -30,7 +30,7 @@ export default function Create() {
   };
 
   return (
-    <div className="container">
+    <div className={styles.container}>
       <form onSubmit={handleSubmit}>
         <h1>Create Recipe</h1>
         <label htmlFor="title">Title</label>
