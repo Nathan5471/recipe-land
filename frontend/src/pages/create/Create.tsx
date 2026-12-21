@@ -31,7 +31,7 @@ export default function Create() {
 
   return (
     <div className={styles.container}>
-      <form onSubmit={handleSubmit}>
+      <form onSubmit={handleSubmit} className={styles.createForm}>
         <h1>Create Recipe</h1>
         <label htmlFor="title">Title</label>
         <input
@@ -51,9 +51,9 @@ export default function Create() {
           required
         />
         <h2>Ingredients (Name | Amount | Unit)</h2>
-        <div className="ingredients">
+        <div className={styles.ingredients}>
           {ingredients.map((ingredient, index) => (
-            <div key={index} className="ingredient">
+            <div key={index} className={styles.ingredient}>
               <input
                 type="text"
                 placeholder="Name"
@@ -63,6 +63,7 @@ export default function Create() {
                   newIngredients[index].name = e.target.value;
                   setIngredients(newIngredients);
                 }}
+                className={styles.ingredientName}
                 required
               />
               <input
@@ -74,6 +75,7 @@ export default function Create() {
                   newIngredients[index].amount = Number(e.target.value);
                   setIngredients(newIngredients);
                 }}
+                className={styles.ingredientAmount}
                 required
               />
               <input
@@ -85,6 +87,7 @@ export default function Create() {
                   newIngredients[index].unit = e.target.value;
                   setIngredients(newIngredients);
                 }}
+                className={styles.ingredientUnit}
                 required
               />
               <button
