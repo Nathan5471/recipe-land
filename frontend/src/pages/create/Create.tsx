@@ -1,6 +1,6 @@
 import styles from "./Create.module.css";
 import { useState } from "react";
-import { Navigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { createRecipe } from "../../utils/RecipeAPIHandler";
 
 export default function Create() {
@@ -22,7 +22,8 @@ export default function Create() {
         ingredients,
         instructions,
       );
-      return <Navigate to={`/recipe/${response.id}`} />;
+      const navigate = useNavigate();
+      navigate(`/recipe/${response.id}`);
     } catch (error: any) {
       const errorMessage = error.message || "Failed to create recipe";
       setError(errorMessage);
