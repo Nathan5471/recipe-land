@@ -1,6 +1,6 @@
 import styles from "./Signup.module.css";
 import { useState } from "react";
-import { Navigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { signup } from "../../utils/AuthAPIHandler";
 
 function Signup() {
@@ -14,7 +14,8 @@ function Signup() {
 
     try {
       await signup(username, password);
-      return <Navigate to="/login" replace />;
+      const navigate = useNavigate();
+      navigate("/login", { replace: true });
     } catch (error: any) {
       setError(error.message || "An error occurred during signup");
     }

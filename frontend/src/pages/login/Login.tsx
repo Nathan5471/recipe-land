@@ -1,6 +1,6 @@
 import styles from "./Login.module.css";
 import { useState } from "react";
-import { Navigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { login } from "../../utils/AuthAPIHandler";
 
 function Login() {
@@ -14,7 +14,8 @@ function Login() {
 
     try {
       await login(username, password);
-      return <Navigate to="/dashboard" replace />;
+      const navigate = useNavigate();
+      navigate("/create", { replace: true });
     } catch (error: any) {
       setError(error.message || "An error occurred during login");
     }
