@@ -61,3 +61,8 @@ export const logout = async (signal?: AbortSignal) => {
   const response = await api.post("/logout", {}, { signal });
   return response.data;
 };
+
+export const getMe = async (signal?: AbortSignal) => {
+  const response = await api.get("/me", { signal });
+  return response.data;
+};

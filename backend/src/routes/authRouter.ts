@@ -9,7 +9,7 @@ import authenticate from "../middleware/authenticate";
 
 const router = express.Router();
 
-router.post("/signup", async (req, res) => {
+router.post("/signup", async (req: any, res: any) => {
   const { username, password } = req.body;
 
   if (
@@ -26,7 +26,7 @@ router.post("/signup", async (req, res) => {
   await signup(req, res);
 });
 
-router.post("/login", async (req, res) => {
+router.post("/login", async (req: any, res: any) => {
   const { username, password } = req.body;
 
   if (
@@ -43,7 +43,7 @@ router.post("/login", async (req, res) => {
   await login(req, res);
 });
 
-router.post("/update/username", authenticate, async (req, res) => {
+router.post("/update/username", authenticate, async (req: any, res: any) => {
   const { username } = req.body;
 
   if (!username || typeof username !== "string") {
@@ -53,7 +53,7 @@ router.post("/update/username", authenticate, async (req, res) => {
   await updateUsername(req, res);
 });
 
-router.post("/update/password", authenticate, async (req, res) => {
+router.post("/update/password", authenticate, async (req: any, res: any) => {
   const { password } = req.body;
 
   if (!password || typeof password !== "string") {
@@ -63,9 +63,14 @@ router.post("/update/password", authenticate, async (req, res) => {
   await updatePassword(req, res);
 });
 
-router.post("/logout", (req, res) => {
+router.post("/logout", (req: any, res: any) => {
   res.clearCookie("token");
   return res.status(200).json({ message: "Logged out successfully" });
+});
+
+router.get("/me", authenticate, (req: any, res: any) => {
+  const user = req.user as { id: number; username: string; password: string };
+  return res.status(200).json({ id: user.id, username: user.username });
 });
 
 export default router;

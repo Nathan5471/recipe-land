@@ -9,7 +9,7 @@ import authenticate from "../middleware/authenticate";
 
 const router = express.Router();
 
-router.post("/create", authenticate, async (req, res) => {
+router.post("/create", authenticate, async (req: any, res: any) => {
   const { title, description, ingredients, instructions } = req.body;
 
   if (
@@ -48,7 +48,7 @@ router.post("/create", authenticate, async (req, res) => {
   await createRecipe(req, res);
 });
 
-router.post("/update/:id", authenticate, async (req, res) => {
+router.post("/update/:id", authenticate, async (req: any, res: any) => {
   const { id } = req.params;
   const { title, description, ingredients, instructions } = req.body;
 
@@ -92,7 +92,7 @@ router.post("/update/:id", authenticate, async (req, res) => {
   await updateRecipe(req, res);
 });
 
-router.get("/:id", async (req, res) => {
+router.get("/:id", async (req: any, res: any) => {
   const { id } = req.params;
 
   if (!id || typeof id !== "string") {
@@ -102,7 +102,7 @@ router.get("/:id", async (req, res) => {
   await getRecipe(req, res);
 });
 
-router.delete("/:id", authenticate, async (req, res) => {
+router.delete("/:id", authenticate, async (req: any, res: any) => {
   const { id } = req.params;
 
   if (!id || typeof id !== "string") {
