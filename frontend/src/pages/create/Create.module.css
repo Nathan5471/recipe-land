@@ -10,6 +10,9 @@
 .createForm {
   display: flex;
   flex-direction: column;
+  max-height: 80vh;
+  overflow-y: auto;
+  overflow-x: hidden;
   width: 600px;
   padding: 20px;
   border: 2px solid var(--primary-a0);
@@ -60,16 +63,42 @@
 .ingredient {
   display: flex;
   flex-direction: row;
+  gap: 4px;
 }
 
-.ingredientName {
-  width: 40%;
+.createForm button {
+  padding: 8px;
+  font-size: 18px;
+  border: none;
+  border-radius: 4px;
+  background-color: var(--primary-a0);
+  cursor: pointer;
+  font-family: inherit;
 }
 
-.ingredientAmount {
-  width: 20%;
+.createForm button:hover {
+  background-color: var(--primary-a1);
 }
 
-.ingredientUnit {
-  width: 30%;
+.instructions {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 20px;
+}
+
+.instruction {
+  display: flex;
+  flex-direction: row;
+  gap: 4px;
+}
+
+.error {
+  color: red;
+  font-size: 14px;
+  margin: 0 0 10px 0;
+}
+
+.createButton {
+  margin-top: 10px;
 }

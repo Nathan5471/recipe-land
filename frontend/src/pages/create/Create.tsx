@@ -112,9 +112,9 @@ export default function Create() {
           Add Ingredient
         </button>
         <h2>Instructions</h2>
-        <div className="instructions">
+        <div className={styles.instructions}>
           {instructions.map((instruction, index) => (
-            <div key={index} className="instruction">
+            <div key={index} className={styles.instruction}>
               <textarea
                 placeholder={`Step ${index + 1}`}
                 value={instruction}
@@ -145,7 +145,9 @@ export default function Create() {
           Add Instruction
         </button>
         {error && <p className="error">{error}</p>}
-        <button type="submit">Create Recipe</button>
+        <button type="submit" className={styles.createButton}>
+          Create Recipe
+        </button>
       </form>
     </div>
   );
