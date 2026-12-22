@@ -69,8 +69,10 @@ export default function Recipe() {
 
   return (
     <div className={styles.container}>
-      <h1 className={styles.title}>{recipe.title}</h1>
-      <p className={styles.description}>{recipe.description}</p>
+      <div className={styles.header}>
+        <h1 className={styles.title}>{recipe.title}</h1>
+        <p className={styles.description}>{recipe.description}</p>
+      </div>
       <div className={styles.recipeInfo}>
         <div className={styles.ingredients}>
           <h2>Ingredients</h2>
