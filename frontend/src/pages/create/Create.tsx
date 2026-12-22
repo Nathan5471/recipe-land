@@ -5,6 +5,7 @@ import { createRecipe } from "../../utils/RecipeAPIHandler";
 import Navbar from "../../components/navbar/Navbar";
 
 export default function Create() {
+  const navigate = useNavigate();
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
   const [ingredients, setIngredients] = useState<
@@ -23,7 +24,6 @@ export default function Create() {
         ingredients,
         instructions,
       );
-      const navigate = useNavigate();
       navigate(`/recipe/${response.id}`);
     } catch (error: any) {
       const errorMessage = error.message || "Failed to create recipe";

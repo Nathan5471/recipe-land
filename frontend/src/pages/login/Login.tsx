@@ -4,6 +4,7 @@ import { useNavigate } from "react-router-dom";
 import { login } from "../../utils/AuthAPIHandler";
 
 function Login() {
+  const navigate = useNavigate();
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
@@ -14,7 +15,6 @@ function Login() {
 
     try {
       await login(username, password);
-      const navigate = useNavigate();
       navigate("/create", { replace: true });
     } catch (error: any) {
       setError(error.message || "An error occurred during login");

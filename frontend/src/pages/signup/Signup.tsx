@@ -4,6 +4,7 @@ import { useNavigate } from "react-router-dom";
 import { signup } from "../../utils/AuthAPIHandler";
 
 function Signup() {
+  const navigate = useNavigate();
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
@@ -14,7 +15,6 @@ function Signup() {
 
     try {
       await signup(username, password);
-      const navigate = useNavigate();
       navigate("/login", { replace: true });
     } catch (error: any) {
       setError(error.message || "An error occurred during signup");
