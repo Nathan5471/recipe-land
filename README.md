@@ -13,3 +13,7 @@ You can check it out at <https://recipeland.nathanc.me>! It's pretty simple to u
 ## Screenshots
 
 <img width="2879" height="1569" alt="image" src="https://github.com/user-attachments/assets/9bf96001-d13a-49bc-9059-f2693b216141" />
+
+## Future Features
+
+In the future I plan to add a better home page to view and find recipes. I also want to add a way to edit your recipes. There will also be a comment section on all of the recipes that will allow you to leave feedback on the recipe.
