@@ -28,6 +28,9 @@ if (process.env.IS_DEV === "true") {
   );
 } else {
   app.use(express.static("public"));
+  app.use("/", (req: any, res: any) => {
+    res.sendFile("index.html", { root: "public" });
+  });
 }
 
 app.listen(3000, () => {
