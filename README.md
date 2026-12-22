@@ -1,0 +1,13 @@
+# RecipeLand
+
+RecipeLand is a recipe that stores everyones recipes! It's pretty simple right now as it only has an account system, a recipe creation system, and a page to view recipes.
+
+## Technologies
+
+The frontend of this website is built in React and TypeScript. I used CSS Modules for the styling. The backend of this project uses Express and TypeScript as well as Drizzle and Postgres for the database. Docker was used for deployment.
+
+## How to Use
+
+You can check it out at <https://recipeland.nathanc.me>! It's pretty simple to use, just create an account and start making a recipe!
+
+## Screenshots
