@@ -11,3 +11,5 @@ The frontend of this website is built in React and TypeScript. I used CSS Module
 You can check it out at <https://recipeland.nathanc.me>! It's pretty simple to use, just create an account and start making a recipe!
 
 ## Screenshots
+
+<img width="2879" height="1569" alt="image" src="https://github.com/user-attachments/assets/9bf96001-d13a-49bc-9059-f2693b216141" />
