@@ -2,6 +2,7 @@ import styles from "./Create.module.css";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { createRecipe } from "../../utils/RecipeAPIHandler";
+import Navbar from "../../components/navbar/Navbar";
 
 export default function Create() {
   const [title, setTitle] = useState("");
@@ -32,6 +33,7 @@ export default function Create() {
 
   return (
     <div className={styles.container}>
+      <Navbar />
       <form onSubmit={handleSubmit} className={styles.createForm}>
         <h1>Create Recipe</h1>
         <label htmlFor="title">Title</label>

@@ -26,12 +26,13 @@
   display: flex;
   width: 100%;
   gap: 20px;
+  padding: 10px;
 }
 
 .ingredients {
   display: flex;
   flex-direction: column;
-  width: 30%;
+  width: 25%;
   height: 450px;
   background-color: var(--surface-a1);
   padding: 10px;
@@ -42,7 +43,7 @@
 .instructions {
   display: flex;
   flex-direction: column;
-  width: 70%;
+  width: 65%;
   height: 450px;
   background-color: var(--surface-a1);
   padding: 10px;

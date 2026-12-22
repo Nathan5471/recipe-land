@@ -1,9 +1,4 @@
 :root {
-  margin: 0;
-  padding: 0;
-  width: 100%;
-  height: 100vh;
-  overflow: hidden;
   --surface-a0: #fefeef;
   --surface-a1: #fefce0;
   --surface-a2: #fdfcdc;
@@ -14,4 +9,12 @@
   --primary-a3: #cdcb94;
   --primary-a4: #d3d2a1;
   font-family: "Bpmf Huninn", sans-serif;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
 }

@@ -2,6 +2,7 @@ import styles from "./Recipe.module.css";
 import { useState, useEffect } from "react";
 import { useParams } from "react-router-dom";
 import { getRecipe } from "../../utils/RecipeAPIHandler";
+import Navbar from "../../components/navbar/Navbar";
 
 interface Recipe {
   id: number;
@@ -69,6 +70,7 @@ export default function Recipe() {
 
   return (
     <div className={styles.container}>
+      <Navbar />
       <div className={styles.header}>
         <h1 className={styles.title}>{recipe.title}</h1>
         <p className={styles.description}>{recipe.description}</p>
