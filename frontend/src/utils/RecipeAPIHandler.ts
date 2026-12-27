@@ -50,6 +50,21 @@ export const updateRecipe = async (
   return response.data;
 };
 
+export const getRecentRecipes = async (signal?: AbortSignal) => {
+  const response = await api.get("/recent", { signal });
+  return response.data;
+};
+
+export const getPopularRecipes = async (signal?: AbortSignal) => {
+  const response = await api.get("/popular", { signal });
+  return response.data;
+};
+
+export const getCreatedRecipes = async (signal?: AbortSignal) => {
+  const response = await api.get("/created", { signal });
+  return response.data;
+};
+
 export const getRecipe = async (id: string, signal?: AbortSignal) => {
   const response = await api.get(`/${id}`, { signal });
   return response.data;

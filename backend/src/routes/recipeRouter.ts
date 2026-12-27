@@ -2,6 +2,9 @@ import express from "express";
 import {
   createRecipe,
   updateRecipe,
+  getRecentRecipes,
+  getPopularRecipes,
+  getCreatedRecipes,
   getRecipe,
   deleteRecipe,
 } from "../controllers/recipeController";
@@ -91,6 +94,12 @@ router.post("/update/:id", authenticate, async (req: any, res: any) => {
 
   await updateRecipe(req, res);
 });
+
+router.get("/recent", getRecentRecipes);
+
+router.get("/popular", getPopularRecipes);
+
+router.get("/created", authenticate, getCreatedRecipes);
 
 router.get("/:id", async (req: any, res: any) => {
   const { id } = req.params;

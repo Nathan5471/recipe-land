@@ -1,6 +1,6 @@
 import { db } from "../db/db";
 import { usersTable, recipesTable } from "../db/schema";
-import { eq } from "drizzle-orm";
+import { eq, desc } from "drizzle-orm";
 
 export const createRecipe = async (req: any, res: any) => {
   const user = req.user;
@@ -73,6 +73,54 @@ export const updateRecipe = async (req: any, res: any) => {
   } catch (error) {
     console.log("Error updating recipe:", error);
     return res.status(500).json({ message: "Failed to update recipe" });
+  }
+};
+
+export const getRecentRecipes = async (req: any, res: any) => {
+  try {
+    const recentRecipes = await db
+      .select()
+      .from(recipesTable)
+      .orderBy(desc(recipesTable.updatedAt))
+      .limit(10)
+      .execute();
+
+    return res.status(200).json(recentRecipes);
+  } catch (error) {
+    console.log("Error fetching recent recipes:", error);
+    return res.status(500).json({ message: "Failed to fetch recent recipes" });
+  }
+};
+
+export const getPopularRecipes = async (req: any, res: any) => {
+  try {
+    const popularRecipes = await db
+      .select()
+      .from(recipesTable)
+      .limit(10)
+      .execute();
+    // I'm gonna add a review system or something next
+
+    return res.status(200).json(popularRecipes);
+  } catch (error) {
+    console.log("Error fetching popular recipes:", error);
+    return res.status(500).json({ message: "Failed to fetch popular recipes" });
+  }
+};
+
+export const getCreatedRecipes = async (req: any, res: any) => {
+  const user = req.user;
+
+  try {
+    const createdRecipes = await db
+      .select()
+      .from(recipesTable)
+      .where(eq(recipesTable.userId, user.id))
+      .execute();
+    return res.status(200).json(createdRecipes);
+  } catch (error) {
+    console.log("Error fetching created recipes:", error);
+    return res.status(500).json({ message: "Failed to fetch created recipes" });
   }
 };
 
