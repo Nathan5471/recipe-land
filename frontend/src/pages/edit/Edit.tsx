@@ -33,7 +33,7 @@ export default function Edit() {
     const controller = new AbortController();
 
     const fetchRecipe = async () => {
-      if (!id) {
+      if (!id?.trim()) {
         setError("Recipe ID is required");
         return;
       }
@@ -76,19 +76,45 @@ export default function Edit() {
     }
 
     try {
-      const response = await updateRecipe(
-        id,
-        title,
-        description,
-        ingredients,
-        instructions,
-      );
-      navigate(`/recipe/${response.id}`);
+      await updateRecipe(id, title, description, ingredients, instructions);
+      navigate(`/recipe/${id}`);
     } catch (error: any) {
       const errorMessage = error.message || "Failed to create recipe";
       setError(errorMessage);
     }
   };
+
+  if (error === "Recipe ID is required") {
+    return (
+      <div className={styles.container}>
+        <Navbar />
+        <div className={styles.errorContainer}>
+          <div className={styles.errorBox}>
+            <h1>Recipe ID is required</h1>
+            <Link to="/" className={styles.errorLink}>
+              Go to Home
+            </Link>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (error === "Recipe not found") {
+    return (
+      <div className={styles.container}>
+        <Navbar />
+        <div className={styles.errorContainer}>
+          <div className={styles.errorBox}>
+            <h1>Recipe not found</h1>
+            <Link to="/" className={styles.errorLink}>
+              Go to Home
+            </Link>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className={styles.container}>
