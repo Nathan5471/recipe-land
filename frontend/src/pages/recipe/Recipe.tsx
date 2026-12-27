@@ -12,6 +12,7 @@ interface Recipe {
   instructions: string[];
   createdAt: string;
   updatedAt: string;
+  user: { id: number; username: string };
 }
 
 export default function Recipe() {
