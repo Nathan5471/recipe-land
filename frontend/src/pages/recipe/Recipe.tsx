@@ -1,7 +1,9 @@
 import styles from "./Recipe.module.css";
 import { useState, useEffect } from "react";
-import { useParams } from "react-router-dom";
-import { getRecipe } from "../../utils/RecipeAPIHandler";
+import { useNavigate, useParams, Link } from "react-router-dom";
+import { toast } from "react-toastify";
+import { useAuth } from "../../contexts/AuthContext";
+import { getRecipe, deleteRecipe } from "../../utils/RecipeAPIHandler";
 import Navbar from "../../components/navbar/Navbar";
 
 interface Recipe {
@@ -17,6 +19,8 @@ interface Recipe {
 
 export default function Recipe() {
   const { id } = useParams<{ id: string }>();
+  const navigate = useNavigate();
+  const { user } = useAuth();
   const [recipe, setRecipe] = useState<Recipe | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -50,6 +54,19 @@ export default function Recipe() {
     };
   }, [id]);
 
+  const handleDeleteRecipe = async () => {
+    if (!id || !user || user.id !== recipe?.user.id) {
+      return;
+    }
+
+    try {
+      await deleteRecipe(id);
+      navigate("/");
+    } catch (error: any) {
+      toast.error(error.message || "Failed to delete recipe");
+    }
+  };
+
   if (loading) {
     return (
       <div className={styles.container}>
@@ -76,6 +93,21 @@ export default function Recipe() {
         <div className={styles.header}>
           <h1 className={styles.title}>{recipe.title}</h1>
           <p className={styles.description}>{recipe.description}</p>
+        </div>
+        <div className={styles.buttonContainer}>
+          {user?.id === recipe.user.id && (
+            <div className={styles.ownerButtons}>
+              <Link to={`/recipe/${id}/edit`} className={styles.recipeLink}>
+                Edit
+              </Link>
+              <button
+                onClick={handleDeleteRecipe}
+                className={styles.recipeButton + " " + styles.red}
+              >
+                Delete
+              </button>
+            </div>
+          )}
         </div>
         <div className={styles.recipeInfo}>
           <div className={styles.ingredients}>
