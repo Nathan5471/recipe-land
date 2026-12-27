@@ -84,8 +84,24 @@ export const getRecentRecipes = async (req: any, res: any) => {
       .orderBy(desc(recipesTable.updatedAt))
       .limit(10)
       .execute();
+    const recentRecipesWithUsers = await Promise.all(
+      recentRecipes.map(async (recipe) => {
+        const user = await db
+          .select()
+          .from(usersTable)
+          .where(eq(usersTable.id, recipe.userId))
+          .execute();
+        return {
+          ...recipe,
+          user: {
+            id: user[0].id,
+            username: user[0].username,
+          },
+        };
+      }),
+    );
 
-    return res.status(200).json(recentRecipes);
+    return res.status(200).json(recentRecipesWithUsers);
   } catch (error) {
     console.log("Error fetching recent recipes:", error);
     return res.status(500).json({ message: "Failed to fetch recent recipes" });
@@ -100,8 +116,24 @@ export const getPopularRecipes = async (req: any, res: any) => {
       .limit(10)
       .execute();
     // I'm gonna add a review system or something next
+    const popularRecipesWithUsers = await Promise.all(
+      popularRecipes.map(async (recipe) => {
+        const user = await db
+          .select()
+          .from(usersTable)
+          .where(eq(usersTable.id, recipe.userId))
+          .execute();
+        return {
+          ...recipe,
+          user: {
+            id: user[0].id,
+            username: user[0].username,
+          },
+        };
+      }),
+    );
 
-    return res.status(200).json(popularRecipes);
+    return res.status(200).json(popularRecipesWithUsers);
   } catch (error) {
     console.log("Error fetching popular recipes:", error);
     return res.status(500).json({ message: "Failed to fetch popular recipes" });
@@ -117,7 +149,16 @@ export const getCreatedRecipes = async (req: any, res: any) => {
       .from(recipesTable)
       .where(eq(recipesTable.userId, user.id))
       .execute();
-    return res.status(200).json(createdRecipes);
+    const createdRecipesWithUsers = createdRecipes.map((recipe) => {
+      return {
+        ...recipe,
+        user: {
+          id: user.id,
+          username: user.username,
+        },
+      };
+    });
+    return res.status(200).json(createdRecipesWithUsers);
   } catch (error) {
     console.log("Error fetching created recipes:", error);
     return res.status(500).json({ message: "Failed to fetch created recipes" });
