@@ -6,10 +6,18 @@
   background-color: var(--surface-a0);
 }
 
+.content {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  overflow-y: auto;
+}
+
 .header {
   display: flex;
   flex-direction: column;
   align-items: center;
+  width: 100%;
 }
 
 .title {
@@ -24,16 +32,18 @@
 
 .recipeInfo {
   display: flex;
+  justify-content: center;
   width: 100%;
   gap: 20px;
   padding: 10px;
+  box-sizing: border-box;
 }
 
 .ingredients {
   display: flex;
   flex-direction: column;
   width: 25%;
-  height: 450px;
+  min-height: 450px;
   background-color: var(--surface-a1);
   padding: 10px;
   border: 4px solid var(--primary-a0);
@@ -44,7 +54,7 @@
   display: flex;
   flex-direction: column;
   width: 65%;
-  height: 450px;
+  min-height: 450px;
   background-color: var(--surface-a1);
   padding: 10px;
   border: 4px solid var(--primary-a0);

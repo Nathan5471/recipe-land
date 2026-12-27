@@ -71,35 +71,39 @@ export default function Recipe() {
   return (
     <div className={styles.container}>
       <Navbar />
-      <div className={styles.header}>
-        <h1 className={styles.title}>{recipe.title}</h1>
-        <p className={styles.description}>{recipe.description}</p>
-      </div>
-      <div className={styles.recipeInfo}>
-        <div className={styles.ingredients}>
-          <h2>Ingredients</h2>
-          <div className={styles.ingredientList}>
-            {recipe.ingredients.map((ingredient, index) => (
-              <div key={index} className={styles.ingredient}>
-                <span className={styles.ingredientName}>{ingredient.name}</span>
-                <span className={styles.ingredientAmount}>
-                  {ingredient.amount} {ingredient.unit}
-                </span>
-              </div>
-            ))}
-          </div>
+      <div className={styles.content}>
+        <div className={styles.header}>
+          <h1 className={styles.title}>{recipe.title}</h1>
+          <p className={styles.description}>{recipe.description}</p>
         </div>
-        <div className={styles.instructions}>
-          <h2>Instructions</h2>
-          <div className={styles.instructionList}>
-            {recipe.instructions.map((instruction, index) => (
-              <div key={index} className={styles.instruction}>
-                <span className={styles.instructionNumber}>
-                  Step {index + 1})
-                </span>
-                <span className={styles.instructionText}>{instruction}</span>
-              </div>
-            ))}
+        <div className={styles.recipeInfo}>
+          <div className={styles.ingredients}>
+            <h2>Ingredients</h2>
+            <div className={styles.ingredientList}>
+              {recipe.ingredients.map((ingredient, index) => (
+                <div key={index} className={styles.ingredient}>
+                  <span className={styles.ingredientName}>
+                    {ingredient.name}
+                  </span>
+                  <span className={styles.ingredientAmount}>
+                    {ingredient.amount} {ingredient.unit}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+          <div className={styles.instructions}>
+            <h2>Instructions</h2>
+            <div className={styles.instructionList}>
+              {recipe.instructions.map((instruction, index) => (
+                <div key={index} className={styles.instruction}>
+                  <span className={styles.instructionNumber}>
+                    Step {index + 1})
+                  </span>
+                  <span className={styles.instructionText}>{instruction}</span>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </div>
