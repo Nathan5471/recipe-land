@@ -6,6 +6,7 @@ import {
   getPopularRecipes,
   getCreatedRecipes,
   getRecipe,
+  searchRecipes,
   deleteRecipe,
 } from "../controllers/recipeController";
 import authenticate from "../middleware/authenticate";
@@ -100,6 +101,16 @@ router.get("/recent", getRecentRecipes);
 router.get("/popular", getPopularRecipes);
 
 router.get("/created", authenticate, getCreatedRecipes);
+
+router.get("/search/:query", async (req: any, res: any) => {
+  const { query } = req.params;
+
+  if (!query || !query.trim() || typeof query !== "string") {
+    return res.status(400).json({ message: "Search query is required" });
+  }
+
+  await searchRecipes(req, res);
+});
 
 router.get("/:id", async (req: any, res: any) => {
   const { id } = req.params;

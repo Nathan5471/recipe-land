@@ -1,6 +1,6 @@
 import { db } from "../db/db";
 import { usersTable, recipesTable } from "../db/schema";
-import { eq, desc } from "drizzle-orm";
+import { eq, desc, ilike, or } from "drizzle-orm";
 
 export const createRecipe = async (req: any, res: any) => {
   const user = req.user;
@@ -162,6 +162,44 @@ export const getCreatedRecipes = async (req: any, res: any) => {
   } catch (error) {
     console.log("Error fetching created recipes:", error);
     return res.status(500).json({ message: "Failed to fetch created recipes" });
+  }
+};
+
+export const searchRecipes = async (req: any, res: any) => {
+  const { query } = req.params as { query: string };
+  const searchQuery = `%${query}%`;
+
+  try {
+    const searchResults = await db
+      .select()
+      .from(recipesTable)
+      .where(
+        or(
+          ilike(recipesTable.title, searchQuery),
+          ilike(recipesTable.description, searchQuery),
+        ),
+      )
+      .execute();
+    const searchResultsWithUsers = await Promise.all(
+      searchResults.map(async (recipe) => {
+        const user = await db
+          .select()
+          .from(usersTable)
+          .where(eq(usersTable.id, recipe.userId))
+          .execute();
+        return {
+          ...recipe,
+          user: {
+            id: user[0].id,
+            username: user[0].username,
+          },
+        };
+      }),
+    );
+    return res.status(200).json(searchResultsWithUsers);
+  } catch (error) {
+    console.log("Error searching recipes:", error);
+    return res.status(500).json({ message: "Failed to search recipes" });
   }
 };
 
