@@ -14,10 +14,10 @@ interface Recipe {
 
 export default function RecipeCard({ recipe }: { recipe: Recipe }) {
   return (
-    <Link to={`/recipe/${recipe.id}`}>
-      <h1>{recipe.title}</h1>
-      <p>{recipe.description}</p>
-      <p>By {recipe.user.username}</p>
+    <Link to={`/recipe/${recipe.id}`} className={styles.card}>
+      <h1 className={styles.title}>{recipe.title}</h1>
+      <p className={styles.description}>{recipe.description}</p>
+      <p className={styles.creator}>By {recipe.user.username}</p>
     </Link>
   );
 }
