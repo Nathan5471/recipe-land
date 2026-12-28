@@ -4,6 +4,7 @@ import cors from "cors";
 import cookieParser from "cookie-parser";
 import authRouter from "./routes/authRouter";
 import recipeRouter from "./routes/recipeRouter";
+import commentRouter from "./routes/commentRouter";
 import { createProxyMiddleware } from "http-proxy-middleware";
 
 dotenv.config();
@@ -17,6 +18,7 @@ app.use(express.json());
 
 app.use("/api/auth", authRouter);
 app.use("/api/recipe", recipeRouter);
+app.use("/api/comment", commentRouter);
 
 if (process.env.IS_DEV === "true") {
   app.use(
