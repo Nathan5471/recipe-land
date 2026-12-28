@@ -1,6 +1,6 @@
 # RecipeLand
 
-RecipeLand is a recipe that stores everyones recipes! It's pretty simple right now as it only has an account system, a recipe creation system, and a page to view recipes.
+RecipeLand is a recipe that stores everyones recipes! It's super simple to use, once you create an account you are able to create and edit recipes. Without an account you are able to view and search recipes. When viewing a recipe, if you are logged in, you are able to leave comments on it.
 
 ## Technologies
 
@@ -10,10 +10,10 @@ The frontend of this website is built in React and TypeScript. I used CSS Module
 
 You can check it out at <https://recipeland.nathanc.me>! It's pretty simple to use, just create an account and start making a recipe!
 
+## Terra Week 10 Update
+
+This week I started by adding styling to the recipes page and deploying the website with Docker. I then added a home page that has different rows of recipes so you can find things. I also added the ability to edit recipes. Finally I added the ability to search recipes and I've started working on a comment section for recipes.
+
 ## Screenshots
 
 <img width="2879" height="1569" alt="image" src="https://github.com/user-attachments/assets/9bf96001-d13a-49bc-9059-f2693b216141" />
-
-## Future Features
-
-In the future I plan to add a better home page to view and find recipes. I also want to add a way to edit your recipes. There will also be a comment section on all of the recipes that will allow you to leave feedback on the recipe.
