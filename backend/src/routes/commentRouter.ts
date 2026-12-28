@@ -1,5 +1,9 @@
 import { Router } from "express";
-import { createComment } from "../controllers/commentController";
+import {
+  createComment,
+  getComments,
+  deleteComment,
+} from "../controllers/commentController";
 import authenticate from "../middleware/authenticate";
 
 const router = Router();
@@ -27,6 +31,8 @@ router.get("/:recipeId", async (req: any, res: any) => {
   if (!recipeId || typeof recipeId !== "string") {
     return res.status(400).json({ message: "Recipe ID is required" });
   }
+
+  await getComments(req, res);
 });
 
 router.delete("/:id", authenticate, async (req: any, res: any) => {
@@ -35,6 +41,8 @@ router.delete("/:id", authenticate, async (req: any, res: any) => {
   if (!id || typeof id !== "string") {
     return res.status(400).json({ message: "Comment ID is required" });
   }
+
+  await deleteComment(req, res);
 });
 
 export default router;
