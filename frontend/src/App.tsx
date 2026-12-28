@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import { useAuth } from "./contexts/AuthContext";
 import Home from "./pages/home/Home";
+import Search from "./pages/search/Search";
 import Signup from "./pages/signup/Signup";
 import Login from "./pages/login/Login";
 import Recipe from "./pages/recipe/Recipe";
@@ -22,6 +23,7 @@ function App() {
     <Router>
       <Routes>
         <Route path="/" element={<Home />} />
+        <Route path="/search/:query" element={<Search />} />
         <Route path="/signup" element={<Signup />} />
         <Route path="/login" element={<Login />} />
         <Route path="/recipe/:id" element={<Recipe />} />

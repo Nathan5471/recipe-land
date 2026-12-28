@@ -7,7 +7,7 @@ import { getRecipe, deleteRecipe } from "../../utils/RecipeAPIHandler";
 import Navbar from "../../components/navbar/Navbar";
 
 interface Recipe {
-  id: number;
+  id: string;
   title: string;
   description: string;
   ingredients: { name: string; amount: number; unit: string }[];
