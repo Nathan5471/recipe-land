@@ -24,7 +24,7 @@ interface Recipe {
 
 interface Comment {
   id: string;
-  content: string;
+  message: string;
   createdAt: string;
   user: { id: number; username: string };
 }
@@ -207,31 +207,43 @@ export default function Recipe() {
                 />
                 <button
                   onClick={handleAddComment}
-                  className={styles.addCommentButton}
+                  className={styles.newCommentButton}
                 >
                   Post
                 </button>
               </div>
             )}
             {comments.length === 0 ? (
-              <p>No comments yet</p>
+              <p className={styles.noComments}>No comments yet</p>
             ) : (
-              <div className={styles.commentList}>
+              <div className={styles.commentListContainer}>
                 {comments.map((comment) => (
                   <div key={comment.id} className={styles.comment}>
                     <span className={styles.commentMessage}>
-                      {comment.content}
+                      {comment.message}
                     </span>
                     <div className={styles.commentInfo}>
-                      <span className={styles.commentAuthor}>
-                        {comment.user.username}
-                      </span>
-                      |{" "}
-                      <span className={styles.commentDate}>
+                      <span>{comment.user.username}</span>|{" "}
+                      <span>
                         {new Date(comment.createdAt).toLocaleDateString(
                           "en-US",
+                          {
+                            hour: "2-digit",
+                            minute: "2-digit",
+                          },
                         )}
                       </span>
+                      {user && user.id === comment.user.id && (
+                        <div className={styles.deleteCommentSection}>
+                          <span>| </span>
+                          <button
+                            onClick={() => handleDeleteComment(comment.id)}
+                            className={styles.deleteCommentButton}
+                          >
+                            Delete
+                          </button>
+                        </div>
+                      )}
                     </div>
                   </div>
                 ))}
