@@ -4,6 +4,11 @@ import { useNavigate, useParams, Link } from "react-router-dom";
 import { toast } from "react-toastify";
 import { useAuth } from "../../contexts/AuthContext";
 import { getRecipe, deleteRecipe } from "../../utils/RecipeAPIHandler";
+import {
+  createComment,
+  getComments,
+  deleteComment,
+} from "../../utils/CommentAPIHandler";
 import Navbar from "../../components/navbar/Navbar";
 
 interface Recipe {
@@ -17,11 +22,20 @@ interface Recipe {
   user: { id: number; username: string };
 }
 
+interface Comment {
+  id: string;
+  content: string;
+  createdAt: string;
+  user: { id: number; username: string };
+}
+
 export default function Recipe() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const { user } = useAuth();
   const [recipe, setRecipe] = useState<Recipe | null>(null);
+  const [comments, setComments] = useState<Comment[]>([]);
+  const [newComment, setNewComment] = useState("");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
@@ -37,6 +51,12 @@ export default function Recipe() {
         }
         const data = await getRecipe(id, controller.signal);
         setRecipe(data);
+        try {
+          const commentData = await getComments(id, controller.signal);
+          setComments(commentData);
+        } catch (error) {
+          console.error("Error fetching comments:", error);
+        }
       } catch (error: any) {
         if (error.message === "Axios request canceled") {
           return;
@@ -64,6 +84,35 @@ export default function Recipe() {
       navigate("/");
     } catch (error: any) {
       toast.error(error.message || "Failed to delete recipe");
+    }
+  };
+
+  const handleAddComment = async () => {
+    if (!id || !user) {
+      return;
+    }
+
+    try {
+      await createComment(id, newComment);
+      const commentData = await getComments(id);
+      setComments(commentData);
+      setNewComment("");
+    } catch (error) {
+      toast.error((error as any).message || "Failed to add comment");
+    }
+  };
+
+  const handleDeleteComment = async (commentId: string) => {
+    if (!id) {
+      return;
+    }
+    try {
+      await deleteComment(commentId);
+      const commentData = await getComments(id);
+      setComments(commentData);
+    } catch (error) {
+      toast.error((error as any).message || "Failed to delete comment");
+      console.error("Error deleting comment:", error);
     }
   };
 
@@ -137,6 +186,57 @@ export default function Recipe() {
                 </div>
               ))}
             </div>
+          </div>
+        </div>
+        <div className={styles.commentContainer}>
+          <div className={styles.commentList}>
+            <h2>Comments</h2>
+            {user && (
+              <div className={styles.newCommentSection}>
+                <input
+                  type="text"
+                  value={newComment}
+                  onChange={(e) => {
+                    if (e.target.value === "\n") {
+                      handleAddComment();
+                      return;
+                    }
+                    setNewComment(e.target.value);
+                  }}
+                  className={styles.newComment}
+                />
+                <button
+                  onClick={handleAddComment}
+                  className={styles.addCommentButton}
+                >
+                  Post
+                </button>
+              </div>
+            )}
+            {comments.length === 0 ? (
+              <p>No comments yet</p>
+            ) : (
+              <div className={styles.commentList}>
+                {comments.map((comment) => (
+                  <div key={comment.id} className={styles.comment}>
+                    <span className={styles.commentMessage}>
+                      {comment.content}
+                    </span>
+                    <div className={styles.commentInfo}>
+                      <span className={styles.commentAuthor}>
+                        {comment.user.username}
+                      </span>
+                      |{" "}
+                      <span className={styles.commentDate}>
+                        {new Date(comment.createdAt).toLocaleDateString(
+                          "en-US",
+                        )}
+                      </span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
         </div>
       </div>
